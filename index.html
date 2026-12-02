@@ -123,7 +123,6 @@ header { padding: 6px 0 0; }
   margin: 22px 0 24px; padding: 22px 0 24px;
 }
 .slogan { font: 800 clamp(30px, 6vw, 52px)/1.02 "Bricolage Grotesque", sans-serif; letter-spacing: -0.02em; margin: 0; }
-.flag .lede { color: #ffffff; opacity: .95; margin-top: 10px; }
 .flag .punch { margin: 14px 0 0; font: 700 clamp(19px, 2.6vw, 24px)/1.3 "Bricolage Grotesque", sans-serif; color: #ffffff; }
 .flag .punch span { display: block; }
 .flag .punch .tag {
@@ -149,7 +148,7 @@ h1 { font-size: clamp(32px, 6vw, 54px); font-weight: 800; letter-spacing: -0.02e
   display: inline-block;
   background: var(--accent); color: var(--accent-ink);
   font-weight: 600; font-size: 13px;
-  padding: 3px 10px; border-radius: 99px;
+  padding: 3px 10px; border-radius: 12px;
   margin-bottom: 8px;
 }
 
@@ -221,10 +220,15 @@ select, input[type="text"] {
 .toggle span { font-size: 14px; color: var(--ink-soft); }
 .toggle b { color: var(--ink); display: block; font-size: 15px; }
 
-details.tarief { margin-top: 6px; font-size: 14px; }
-details.tarief summary { cursor: pointer; color: var(--ink-soft); padding: 12px 0; min-height: 44px; }
+details.more { margin-top: 4px; border-top: 1px solid var(--line); }
+details.more > summary {
+  cursor: pointer; padding: 14px 0 6px; min-height: 44px;
+  font-weight: 600; font-size: 15px; color: var(--sign-text);
+}
+details.more[open] > summary { margin-bottom: 10px; }
+.tarief { margin-top: 6px; font-size: 14px; }
 details.buurten summary { cursor: pointer; padding: 6px 0; }
-details.tarief .row2 { margin-top: 10px; }
+.tarief .row2 { margin-top: 6px; }
 
 /* Receipt */
 .receipt-wrap { position: sticky; top: 16px; }
@@ -321,21 +325,27 @@ details.tarief .row2 { margin-top: 10px; }
   border: 3px solid var(--bg); outline: 3px solid var(--sign);
   background: var(--poster); color: var(--poster-ink);
   border-radius: 14px; box-shadow: var(--shadow);
-  display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  display: grid; gap: 12px;
 }
-.cta p { margin: 0; font-size: 15px; flex: 1 1 220px; }
+.cta p { margin: 0 0 2px; font-size: 15px; }
+.cta .toast:empty { display: none; }
 .cta p b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 20px; line-height: 1.2; margin-bottom: 2px; }
-.cta a {
-  flex: 0 1 auto; text-decoration: none; font-weight: 700; text-align: center;
-  background: var(--accent); color: var(--accent-ink);
-  padding: 12px 18px; border-radius: 10px;
+.cta .petbtn {
+  display: block; text-decoration: none; font-weight: 700; text-align: center; font-size: 17px;
+  background: #ffffff; color: #c8102e; border: 2px solid #c8102e;
+  padding: 14px 18px; border-radius: 12px;
 }
-.cta a:hover { filter: brightness(1.05); }
-.cta a:focus-visible { outline: 3px solid var(--poster-ink); outline-offset: 2px; }
+.cta .petbtn:hover { filter: brightness(.97); }
+.cta .petbtn:focus-visible, .cta .btn:focus-visible { outline: 3px solid var(--poster-ink); outline-offset: 2px; }
 /* Info */
 section.info { margin: 40px 0 0; }
 section.info h2 { font-size: 28px; margin-bottom: 14px; }
-.infogrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.infogrid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+ul.kort { margin: 14px 0 0; padding-left: 18px; }
+table.kort th, table.kort td { padding: 8px 6px; font-size: 15px; }
+table.kort tbody th { font-family: "Bricolage Grotesque", sans-serif; }
+ul.kort li { font-size: 15px; color: var(--ink-soft); }
+ul.kort li + li { margin-top: 6px; }
 .infogrid .card h3 { font-size: 19px; margin-bottom: 8px; }
 .infogrid .card p, .infogrid .card li { font-size: 15px; color: var(--ink-soft); }
 .infogrid .card ul { padding-left: 18px; margin: 0; }
@@ -349,11 +359,7 @@ table.flip tbody th { font-family: "Bricolage Grotesque", sans-serif; font-size:
 footer { margin: 40px 0 32px; color: var(--ink-soft); font-size: 14px; }
 footer ul { padding-left: 18px; }
 footer li + li { margin-top: 10px; }
-.themebtn {
-  appearance: none; border: 1px solid var(--line); background: var(--surface);
-  color: var(--ink); border-radius: 99px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 14px;
-  min-height: 44px;
-}
+details.bronnen > summary { cursor: pointer; padding: 10px 0; min-height: 44px; }
 
 @media (max-width: 880px) {
   .grid { grid-template-columns: 1fr; }
@@ -376,7 +382,6 @@ footer li + li { margin-top: 10px; }
   .tabs { gap: 8px; }
   .tab { padding: 10px 8px; align-items: center; text-align: center; }
   .tab small { display: none; }
-  .cta a { flex: 1 1 100%; }
   .tab b { font-size: 16px; }
   .psign { width: 52px; height: 52px; font-size: 36px; }
   header { padding: 4px 0 0; }
@@ -404,14 +409,13 @@ footer li + li { margin-top: 10px; }
     <div class="brand">
       <div class="psign" aria-hidden="true">P</div>
       <div>
-        <span class="pill" data-i18n="pill">Utrecht · zone A1 en A2</span>
+        <span class="pill" data-i18n="pill">Utrecht · vanaf 2027 · 9 tot 23 uur</span>
         <h1 data-i18n="h1">Wat kost jouw zondag?</h1>
       </div>
     </div>
   </header>
   <section class="flag" aria-label="Statement">
     <p class="slogan" id="slogan" data-i18n="slogan">Visite is geen verdienmodel.</p>
-    <p class="lede" data-i18n="lede">Vanaf 3 januari 2027 betaal je in de binnenstad en de wijken eromheen ook op zondag voor parkeren. Van 09.00 tot 23.00 uur.</p>
     <p class="punch" data-i18n="punch"><span>Koffie: gratis.</span> <span>Taart: zelfgebakken.</span> <span class="tag">Parkeren: vanaf € 6,94 per uur.</span></p>
   </section>
 
@@ -448,6 +452,13 @@ footer li + li { margin-top: 10px; }
       </div>
 
       <div class="field">
+        <label for="freq"><span id="freqLabel">Keer per jaar</span><output id="freqOut" aria-live="off"></output></label>
+        <input type="range" id="freq" min="1" max="52" step="1">
+      </div>
+
+      <details class="more">
+      <summary id="moreSum">Meer instellingen</summary>
+      <div class="field">
         <label for="start" data-i18n="start">Begintijd</label>
         <select id="start"></select>
       </div>
@@ -457,20 +468,16 @@ footer li + li { margin-top: 10px; }
         <input type="range" id="dur" min="0.5" max="12" step="0.5">
       </div>
 
-      <div class="field">
-        <label for="freq"><span id="freqLabel">Keer per jaar</span><output id="freqOut" aria-live="off"></output></label>
-        <input type="range" id="freq" min="1" max="52" step="1">
-      </div>
-
       <div class="field" id="discField">
         <label class="toggle">
           <input type="checkbox" id="disc" aria-labelledby="discLbl" aria-describedby="discHelp">
           <div><b id="discLbl" data-i18n="discLbl">Bezoekerskorting (50%)</b><span id="discHelp" data-i18n="discHelp">Je woont zelf in de zone en meldt je gasten aan. Het maximum aan kortingsuren rekent de tool niet mee.</span></div>
         </label>
+        <div class="hint" id="discNote"></div>
       </div>
 
-      <details class="tarief">
-        <summary data-i18n="tarSum">Tarieven aanpassen</summary>
+      <div class="tarief">
+        <div class="lbl" data-i18n="tarSum">Tarieven per uur</div>
         <div class="row2">
           <div class="field">
             <label for="rA1">A1 per uur (€)</label>
@@ -482,62 +489,46 @@ footer li + li { margin-top: 10px; }
           </div>
         </div>
         <div class="hint" data-i18n="tarHint">Standaard rekent de tool met de tarieven van 2026 (A1 € 8,01 en A2 € 6,94). De tarieven voor 2027 waren bij het maken van deze tool nog niet gepubliceerd en kunnen hoger uitvallen.</div>
+      </div>
       </details>
-      <button class="linkbtn" id="resetBtn" type="button" data-i18n="reset">Standaardwaarden terugzetten</button>
     </div>
 
     <div class="receipt-wrap">
       <div class="receipt" id="receipt"></div>
       <p id="srSum" class="sr-only" aria-live="polite"></p>
       <div class="verdict" id="verdict"></div>
-      <div class="actions">
-        <button class="btn share" id="shareBtn" type="button">Stuur je bonnetje door</button>
-        <span class="toast" id="toast" role="status"></span>
-      </div>
       <div class="cta">
-        <p><b id="ctaHead">Vind je dit te gek?</b><span id="ctaBody">Bewoners vragen de gemeenteraad om het parkeerbeleid voor bezoek op zondag te heroverwegen.</span></p>
-        <a href="https://www.petities.com/houd_utrecht_bereikbaar_en_leefbaar_voor_iedereen" target="_blank" rel="noopener" data-i18n="petLink">Teken de petitie (gratis, ook op zondag) →</a>
+        <p><b id="ctaHead">Vind je dit te gek?</b><span data-i18n="ctaBody">Ruim 1.700 mensen tekenden de petitie al (stand 26 november 2026).</span></p>
+        <button class="btn share" id="shareBtn" type="button">Stuur je bonnetje door</button>
+        <a class="petbtn" href="https://www.petities.com/houd_utrecht_bereikbaar_en_leefbaar_voor_iedereen" target="_blank" rel="noopener" data-i18n="petLink">Teken de petitie →</a>
+        <span class="toast" id="toast" role="status"></span>
       </div>
     </div>
   </main>
 
   <section class="info">
-    <h2 data-i18n="infoH2">Wat verandert er?</h2>
+    <h2 data-i18n="infoH2">In het kort</h2>
     <div class="infogrid">
       <div class="card tablecard">
-        <h3 data-i18n="tabH3">Zondag nu en straks</h3>
-        <table class="flip" data-i18n="table">
-          <thead><tr><th scope="col">Zone</th><th scope="col">Zondag 2026</th><th scope="col">Zondag vanaf 2027</th><th scope="col">Extra betaalde uren</th><th scope="col">Bezoekerskorting</th></tr></thead>
+        <table class="kort" data-i18n="table">
+          <thead><tr><th scope="col">Zone</th><th scope="col">Zondag 2026</th><th scope="col">Vanaf 2027</th><th scope="col">Extra uren</th></tr></thead>
           <tbody>
-            <tr><th scope="row">A1 binnenstad</th><td class="num" data-label="Zondag 2026">12.00 tot 18.00</td><td class="num" data-label="Zondag vanaf 2027">09.00 tot 23.00</td><td class="num" data-label="Extra betaalde uren">+8</td><td class="num" data-label="Bezoekerskorting">50%</td></tr>
-            <tr><th scope="row">A2 rond de binnenstad</th><td class="num" data-label="Zondag 2026">gratis</td><td class="num" data-label="Zondag vanaf 2027">09.00 tot 23.00</td><td class="num" data-label="Extra betaalde uren">+14</td><td class="num" data-label="Bezoekerskorting">50%</td></tr>
+            <tr><th scope="row">A1</th><td class="num">12.00 tot 18.00</td><td class="num">09.00 tot 23.00</td><td class="num">+8</td></tr>
+            <tr><th scope="row">A2</th><td class="num">gratis</td><td class="num">09.00 tot 23.00</td><td class="num">+14</td></tr>
           </tbody>
         </table>
-      </div>
-      <div class="card">
-        <h3 data-i18n="tegenH3">Wie is er tegen?</h3>
-        <ul data-i18n="tegenUl">
-          <li>Eind 2017 vroeg de gemeente het zelf, met een <a href="https://utrecht.bestuurlijkeinformatie.nl/Document/View/6cdf4239-6a76-451a-87da-1e31fb8f7ae7" target="_blank" rel="noopener">peiling in acht parkeerrayons rond de binnenstad</a>. In alle zeven rayons met een geldige uitslag was een meerderheid tegen betaald parkeren op zondag. In het achtste deden te weinig mensen mee. De zondag bleef toen gratis.</li>
-          <li>Een bewoner uit Nieuw Engeland begon een <a href="https://www.petities.com/houd_utrecht_bereikbaar_en_leefbaar_voor_iedereen" target="_blank" rel="noopener">petitie</a>. Op 26 november 2026 stonden er ruim 1.700 handtekeningen onder.</li>
-          <li>Veertien kerken in de binnenstad vroegen de burgemeester per brief om een oplossing.</li>
-          <li>Op 12 november 2026 haalden twee amendementen het niet: één voor een vrije zondagochtend en één om een uitzondering voor religieuze instellingen te onderzoeken.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 data-i18n="wetenH3">Goed om te weten</h3>
-        <ul data-i18n="wetenUl">
-          <li>Voor mantelzorg, thuiszorg en kraamzorg is de korting in de hele stad 99%, als je de regeling gebruikt. Zorg is dus bijna gratis. Gezelligheid niet.</li>
-          <li>Ga je naar de kerk? Dan ben je geen bezoek van een bewoner. Je krijgt dus geen bezoekerskorting.</li>
-          <li>Na 23.00 uur en voor 09.00 uur parkeer je gratis. Een nachtelijk feest wordt dus vanzelf goedkoper.</li>
+        <ul class="kort" data-i18n="kortUl">
+          <li>In 2017 vroeg de gemeente het bewoners zelf. In alle zeven rayons met een <a href="https://utrecht.bestuurlijkeinformatie.nl/Document/View/6cdf4239-6a76-451a-87da-1e31fb8f7ae7" target="_blank" rel="noopener">geldige uitslag</a> was een meerderheid tegen. De zondag bleef gratis.</li>
+          <li>Ruim 1.700 mensen tekenden de <a href="https://www.petities.com/houd_utrecht_bereikbaar_en_leefbaar_voor_iedereen" target="_blank" rel="noopener">petitie</a> (stand 26 november 2026).</li>
+          <li>Veertien kerken in de binnenstad vroegen de burgemeester om een oplossing.</li>
         </ul>
       </div>
     </div>
   </section>
 
   <footer>
-    <p data-i18n="disclaimer"><b>Dit is een ludieke rekentool, geen officiële berekening.</b> Deze site is niet van de gemeente Utrecht en spreekt niet namens de gemeente. Het bonnetje is geen echte bon: je hoeft niets te betalen. Bedragen zijn een schatting: per auto, alleen binnen de betaaltijden, zonder grens op kortingsuren en zonder kosten van parkeerapps. Prijzen van taart, chips en bloemen zijn ronde middenprijzen uit supermarkten in november 2026. Ze verschillen per winkel en per week. Een postzegel kost € 1,40 (PostNL, 2026). Een eerste bewonersvergunning kost € 164,34 per kwartaal in zone A1 en € 97,11 in zone A2 (gemeente Utrecht, 2026).</p>
-    <p><button class="themebtn" id="themeBtn" type="button">Licht / donker</button></p>
-    <p data-i18n="bronnen">Bronnen:</p>
+    <p data-i18n="disclaimer"><b>Ludieke rekentool, geen officiële berekening en niet van de gemeente Utrecht.</b> Bedragen zijn een schatting per auto met de tarieven van 2026. De prijzen in de vergelijkingen komen uit supermarkten (november 2026), van PostNL en van de gemeente.</p>
+    <details class="bronnen"><summary data-i18n="bronnen">Bronnen (8)</summary>
     <ul>
       <li><a href="https://www.utrecht.nl/nieuws/nieuwsbericht-gemeente-utrecht/vanaf-1-januari-in-parkeerzone-a1-en-a2-betaald-parkeren-op-zondag-van-900-tot-2300-uur" rel="noopener">Gemeente Utrecht: vanaf 1 januari in A1 en A2 betaald parkeren op zondag van 9.00 tot 23.00 uur</a></li>
       <li><a href="https://www.utrecht.nl/parkeertarieven" rel="noopener">Gemeente Utrecht: parkeertarieven en vergunningen (tarieven 2026)</a></li>
@@ -548,6 +539,7 @@ footer li + li { margin-top: 10px; }
       <li><a href="https://www.duic.nl/algemeen/geen-betaald-parkeren-op-zondag-rond-binnenstad/" rel="noopener">DUIC: geen betaald parkeren op zondag in buurten rond binnenstad</a></li>
       <li>RTV Utrecht, 25 november 2026: veertien kerken vragen burgemeester om oplossing</li>
     </ul>
+    </details>
   </footer>
 </div>
 
@@ -571,7 +563,7 @@ footer li + li { margin-top: 10px; }
       title: "Je verjaardag",
       sub: "Op zondag kan iedereen. Vanaf 2027 betaalt ook iedereen.",
       carsLabel: "Auto's van je gasten",
-      carsHint: "Tel auto's, geen mensen. Tante en oom in één auto is één auto. Carpoolen is het nieuwe cadeau.",
+      carsHint: "Tel auto's, geen mensen. Carpoolen is het nieuwe cadeau.",
       cars: 4, carsMax: 40, start: 14, dur: 4, durMax: 12, freq: 2, freqMax: 12,
       freqLabel: "Verjaardagen in huis per jaar", durLabel: "Hoe lang duurt het feestje?",
       discAllowed: true, disc: true, zone: "A2",
@@ -579,15 +571,13 @@ footer li + li { margin-top: 10px; }
       u: {
         title: "Je verjaardag", sub: "Op zondag ken iedereen. Vanaf 2027 betaolt ook iedereen.",
         carsLabel: "Auto's van je visite",
-        carsHint: "Tel auto's, nie de mense. Ome en tante in één auto is één auto. Same rije is ut nieuwe kado.",
+        carsHint: "Tel auto's, nie de mense. Same rije is ut nieuwe kado.",
         freqLabel: "Verjaardage bij je thuis per jaor", durLabel: "Hoe lang duurt ut feestsjie?",
         stamp: "Lang zal je betaole",
-        items: [["groate slagroomtaorte (12 mân)", 18, "groate slagroomtaort (12 mân)"], ["zakke chips", 2, "zak chips"], ["postzegels voor de uitnodiginge", 1.40, "postzegel voor een uitnodiging"], ["kwartaole een bewonersvergunning in {zone}", "VG", "kwartaol een bewonersvergunning in {zone}", "betaole"]]
+        items: [["groate slagroomtaorte (12 mân)", 18, "groate slagroomtaort (12 mân)"], ["kwartaole een bewonersvergunning in {zone}", "VG", "kwartaol een bewonersvergunning in {zone}", "betaole"]]
       },
       items: [
         ["grote slagroomtaarten (12 personen)", 18, "grote slagroomtaart (12 personen)"],
-        ["zakken chips", 2, "zak chips"],
-        ["postzegels voor uitnodigingen", 1.40, "postzegel voor een uitnodiging"],
         ["kwartalen een bewonersvergunning in {zone}", "VG", "kwartaal een bewonersvergunning in {zone}", "betalen"]
       ]
     },
@@ -595,7 +585,7 @@ footer li + li { margin-top: 10px; }
       title: "Naar de kerk",
       sub: "Dienst, koffie na afloop en nog even bijpraten bij de uitgang. Buiten loopt de meter mee.",
       carsLabel: "Auto's van kerkgangers",
-      carsHint: "Zet hem op 1 voor je eigen auto, of schuif door voor de hele gemeente.",
+      carsHint: "1 voor je eigen auto, meer voor de hele gemeente.",
       cars: 1, carsMax: 150, start: 10, dur: 2, durMax: 5, freq: 52, freqMax: 52,
       freqLabel: "Zondagen per jaar", durLabel: "Dienst, koffie en napraten",
       discAllowed: false, disc: false, zone: "A1",
@@ -603,7 +593,7 @@ footer li + li { margin-top: 10px; }
       u: {
         title: "Naor de kerk", sub: "Dienst, een bakkie na afloop en nog effe kletse bij de deur. Buite loopt de meter mee.",
         carsLabel: "Auto's van de kerkgangers",
-        carsHint: "Op 1 voor je eige auto, of schuif door voor de hele gemeente.",
+        carsHint: "1 voor je eige auto, meer voor de hele gemeente.",
         freqLabel: "Zondage per jaor", durLabel: "Dienst, bakkie en nakletse",
         items: [["keer € 2 in de collectezak", 2, "keer € 2 in de collectezak", "doen"]]
       },
@@ -615,22 +605,23 @@ footer li + li { margin-top: 10px; }
       title: "Oma op bezoek",
       sub: "Ze komt uit Bilthoven en neemt altijd koekjes mee. Vanaf 2027 ook de parkeerapp.",
       carsLabel: "Auto's voor de deur",
-      carsHint: "Komt opa ook, in zijn eigen auto? Dan zijn het er twee. Eén bezoek, twee keer betalen.",
+      carsHint: "Komt opa in zijn eigen auto? Dan zijn het er twee.",
       cars: 1, carsMax: 6, start: 12, dur: 4, durMax: 11, freq: 12, freqMax: 52,
       freqLabel: "Bezoekjes per jaar", durLabel: "Hoe lang blijft oma",
       discAllowed: true, disc: true, zone: "A2",
       receiptTitle: "ZONDAGSE VISITE", stamp: "Oma betaalt",
+      discNote: "Komt oma als mantelzorger? Dan is de korting 99%.",
       u: {
+        discNote: "Komt oma as mantelzorger? Dan is de korting 99%.",
         stamp: "Oma betaolt", title: "Oma komt langs", sub: "Ze komt uit Bilthoven en neemt altijd koekies mee. Vanaf 2027 ook de parkeerapp.",
         carsLabel: "Auto's voor de deur",
-        carsHint: "Komt opa ook, in z'n eige auto? Dan zijn ut d'r twee. Eén visite, twee keer betaole.",
+        carsHint: "Komt opa in z'n eige auto? Dan zijn ut d'r twee.",
         freqLabel: "Keer per jaor", durLabel: "Hoe lang blijft oma?",
-        items: [["bosse bloeme voor oma", 20, "bos bloeme voor oma"], ["kaartjes naor oma (postzegel € 1,40)", 1.40, "kaartje naor oma (postzegel € 1,40)", "sture"], ["kwartaole een bewonersvergunning in {zone}", "VG", "kwartaol een bewonersvergunning in {zone}", "betaole"]]
+        items: [["bosse bloeme voor oma", 20, "bos bloeme voor oma"], ["kaartjes naor oma (postzegel € 1,40)", 1.40, "kaartje naor oma (postzegel € 1,40)", "sture"]]
       },
       items: [
         ["bossen bloemen voor oma", 20, "bos bloemen voor oma"],
-        ["kaartjes naar oma (postzegel € 1,40)", 1.40, "kaartje naar oma (postzegel € 1,40)", "sturen"],
-        ["kwartalen een bewonersvergunning in {zone}", "VG", "kwartaal een bewonersvergunning in {zone}", "betalen"]
+        ["kaartjes naar oma (postzegel € 1,40)", 1.40, "kaartje naar oma (postzegel € 1,40)", "sturen"]
       ]
     }
   };
@@ -644,10 +635,9 @@ footer li + li { margin-top: 10px; }
   // Plat Uteregs: alleen de toon verandert, bedragen en feiten blijven gelijk.
   // Namen van buurten en titels van bronnen blijven zoals ze zijn.
   var UTR = {
-    pill: "Utreg · zone A1 en A2",
+    pill: "Utreg · vanaf 2027 · 9 tot 23 uur",
     h1: "Wa kost jouw zondag?",
     slogan: "Visite is geen verdienmodel, jochie!",
-    lede: "Vanaf 3 januari 2027 betaol je in de binnestad en de wijke d'romheen ook op zondag voor ut parkere. Van 09.00 tot 23.00 uur.",
     punch: '<span>Bakkie: gratis.</span> <span>Taort: zelluf gebakke.</span> <span class="tag">Parkere: vanaf € 6,94 per uur.</span>',
     shared: "Je kijkt naor ut bonnetsjie van iemand anders.",
     ownBtn: "Reken je eige zondag uit",
@@ -662,19 +652,15 @@ footer li + li { margin-top: 10px; }
     start: "Hoe laot begint ut?",
     discLbl: "Korting voor je visite (50%)",
     discHelp: "Je woont zelf in de zone en meldt je visite an. Ut maximum an kortingsure rekene we nie mee.",
-    tarSum: "Tariefe anpasse",
+    tarSum: "Tariefe per uur",
     tarHint: "Standaard rekene we met de tariefe van 2026 (A1 € 8,01 en A2 € 6,94). Die van 2027 waore nog nie bekend en kenne hoger uitvalle.",
-    reset: "Alles weer terugzette",
-    petLink: "Teken de petitie (kost niks, ook nie op zondag) →",
-    infoH2: "Wa verandert d'r?",
-    tabH3: "Zondag nu en straks",
-    table: '<thead><tr><th scope="col">Zone</th><th scope="col">Zondag 2026</th><th scope="col">Zondag vanaf 2027</th><th scope="col">Extra betaolde ure</th><th scope="col">Korting voor visite</th></tr></thead><tbody><tr><th scope="row">A1 binnestad</th><td class="num" data-label="Zondag 2026">12.00 tot 18.00</td><td class="num" data-label="Zondag vanaf 2027">09.00 tot 23.00</td><td class="num" data-label="Extra betaolde ure">+8</td><td class="num" data-label="Korting voor visite">50%</td></tr><tr><th scope="row">A2 rond de binnestad</th><td class="num" data-label="Zondag 2026">gratis</td><td class="num" data-label="Zondag vanaf 2027">09.00 tot 23.00</td><td class="num" data-label="Extra betaolde ure">+14</td><td class="num" data-label="Korting voor visite">50%</td></tr></tbody>',
-    tegenH3: "Wie is d'r tegen?",
-    tegenUl: '<li>Eind 2017 vroeg de gemeente ut zelf, met een <a href="https://utrecht.bestuurlijkeinformatie.nl/Document/View/6cdf4239-6a76-451a-87da-1e31fb8f7ae7" target="_blank" rel="noopener">peiling in acht parkeerrayons rond de binnestad</a>. In alle zeve rayons met een geldige uitslag was de meerderheid tegen betaald parkere op zondag. In ut achtste dede te weinig mense mee. De zondag bleef toen gratis.</li><li>Een bewoner uit Nieuw Engeland is een <a href="https://www.petities.com/houd_utrecht_bereikbaar_en_leefbaar_voor_iedereen" target="_blank" rel="noopener">petitie</a> begonne. Op 26 november 2026 stonde d\'r ruim 1.700 handtekeninge onder.</li><li>Veertien kerke in de binnestad hebbe de burgemeester per brief om een oplossing gevraagd.</li><li>Op 12 november 2026 hebbe twee amendemente ut nie gehaald: één voor een vrije zondagochtend en één om een uitzondering voor religieuze instellinge te onderzoeke.</li>',
-    wetenH3: "Goed om te wete",
-    wetenUl: "<li>Voor mantelzorg, thuiszorg en kraamzorg is de korting in de hele stad 99%, as je de regeling gebruikt. Zorg is dus bijna gratis. Gezelligheid nie.</li><li>Ga je naar de kerk? Dan ben je geen visite van een bewoner. Dan krijg je dus geen korting.</li><li>Na 23.00 uur en voor 09.00 uur parkeer je gratis. Een nachtelijk feestsjie wordt dus vanzelf goedkoper.</li>",
-    disclaimer: "<b>Dit is een ludieke rekentool, geen officiële berekening.</b> Deze site is nie van de gemeente Utrecht en praat nie namens de gemeente. Ut bonnetsjie is geen echte bon: je hoeft niks te betaole. De bedrage zijn een schatting: per auto, alleen binne de betaoltijde, zonder grens op kortingsure en zonder koste van parkeerapps. Prijze van taort, chips en bloeme zijn ronde middeprijze uit supermarkte in november 2026. Ze verschille per winkel en per week. Een postzegel kost € 1,40 (PostNL, 2026). Een eerste bewonersvergunning kost € 164,34 per kwartaal in zone A1 en € 97,11 in zone A2 (gemeente Utrecht, 2026).",
-    bronnen: "Bronne (in gewoon Nederlands):"
+    petLink: "Teken de petitie →",
+    ctaBody: "Ruim 1.700 mense hebbe de petitie al getekend (stand 26 november 2026).",
+    infoH2: "In ut kort",
+    table: '<thead><tr><th scope="col">Zone</th><th scope="col">Zondag 2026</th><th scope="col">Vanaf 2027</th><th scope="col">Extra ure</th></tr></thead><tbody><tr><th scope="row">A1</th><td class="num">12.00 tot 18.00</td><td class="num">09.00 tot 23.00</td><td class="num">+8</td></tr><tr><th scope="row">A2</th><td class="num">gratis</td><td class="num">09.00 tot 23.00</td><td class="num">+14</td></tr></tbody>',
+    kortUl: '<li>In 2017 vroeg de gemeente ut de bewoners zelf. In alle zeve rayons met een <a href="https://utrecht.bestuurlijkeinformatie.nl/Document/View/6cdf4239-6a76-451a-87da-1e31fb8f7ae7" target="_blank" rel="noopener">geldige uitslag</a> was de meerderheid tegen. De zondag bleef gratis.</li><li>Ruim 1.700 mense hebbe de <a href="https://www.petities.com/houd_utrecht_bereikbaar_en_leefbaar_voor_iedereen" target="_blank" rel="noopener">petitie</a> getekend (stand 26 november 2026).</li><li>Veertien kerke in de binnestad hebbe de burgemeester om een oplossing gevraogd.</li>',
+    disclaimer: "<b>Ludieke rekentool, geen officiële berekening en nie van de gemeente Utrecht.</b> De bedrage zijn een schatting per auto met de tariefe van 2026. De prijze in de vergelijkinge komme uit supermarkte (november 2026), van PostNL en van de gemeente.",
+    bronnen: "Bronne (8, in gewoon Nederlands)"
   };
   var ORIG = new Map();
   function applyLang() {
@@ -751,6 +737,8 @@ footer li + li { margin-top: 10px; }
     $("start").value = String(state.start);
     $("disc").checked = state.disc;
     $("discField").hidden = !sc.discAllowed;
+    $("discNote").textContent = T(sc, "discNote") || "";
+    $("discNote").hidden = !T(sc, "discNote");
     document.querySelectorAll("#zoneSeg button").forEach(function (b) {
       b.setAttribute("aria-pressed", b.dataset.z === state.zone ? "true" : "false");
     });
@@ -818,18 +806,6 @@ footer li + li { margin-top: 10px; }
     return "";
   }
 
-  function contextText() {
-    switch (state.s) {
-      case "kerk": return L("Veertien kerken in de binnenstad vroegen de burgemeester om een oplossing. Een amendement om een uitzondering voor religieuze instellingen te onderzoeken, haalde het op 12 november 2026 niet.",
-                            "Veertien kerke in de binnestad hebbe de burgemeester om een oplossing gevraogd. Een amendement om een uitzondering voor religieuze instellinge te onderzoeke, heb ut op 12 november 2026 nie gehaold.");
-      case "feest": return L("Woon je zelf in A1 of A2? Dan krijgt je visite 50% korting. Verder van het centrum, in zone BC, is dat 95%. Zelfde taart, ander tarief.",
-                             "Woon je zelf in A1 of A2? Dan krijgt je visite 50% korting. Verder van ut centrum, in zone BC, is da 95%. Zelfde taort, ander tarief.");
-      case "oma": return L("Komt oma als mantelzorger, dan is de korting 99%. Komt ze voor de gezelligheid, dan is het 50%. Zorg krijgt korting, gezelligheid betaalt.",
-                           "Komt oma as mantelzorger, dan is de korting 99%. Komt ze voor de gezelligheid, dan is ut 50%. Zorg krijgt korting, gezelligheid mot betaole.");
-    }
-    return "";
-  }
-
   function render() {
     var sc = SCENARIOS[state.s];
     var r = calc();
@@ -851,10 +827,9 @@ footer li + li { margin-top: 10px; }
     rc += '<div class="rhead"><div class="shop">VISITEBELASTING.NL · KASSA 1</div><div class="big">' + T(sc, "receiptTitle") + '</div>';
     rc += '<div>Zone ' + state.zone + ' · zo 03-01-2027 en verder</div>';
     rc += '<div>' + fmtTime(state.start) + ' tot ' + fmtTime(r.end) + '</div></div>';
+    var carsTxt = state.cars + (state.cars === 1 ? " auto" : " auto's") + " × " + fmtHours(r.hNew);
     rc += line("Tarief zone " + state.zone, eur.format(r.rate) + "/u");
-    rc += line(L("Betaalde tijd per auto", "Betaolde tijd per auto"), fmtHours(r.hNew));
-    rc += line(L("Aantal auto's", "Hoeveel auto's"), "× " + state.cars);
-    rc += line("Subtotaal", eur.format(r.gross));
+    rc += r.useDisc ? line(carsTxt, eur.format(r.gross)) : line(L("Betaald", "Betaold"), carsTxt);
     if (r.useDisc) rc += '<div class="line discount"><span>' + L("Bezoekerskorting 50%", "Korting visite 50%") + '</span><span>− ' + eur.format(r.disc) + '</span></div>';
     rc += '<hr>';
     rc += '<div class="grand"><span>' + eur.format(r.net) + '</span><small>deze zondag</small></div>';
@@ -888,7 +863,8 @@ footer li + li { margin-top: 10px; }
           ? ({ feest: " an taort, waor?", kerk: " in de collectezak, waor?", oma: " an bloeme voor oma, waor?" }[state.s] || " aan iets leukers?")
           : ({ feest: " aan taart?", kerk: " in de collectezak?", oma: " aan bloemen voor oma?" }[state.s] || " aan iets leukers?"))
       : L("Gratis, deze keer. Tussen 09.00 en 23.00 uur betaal je wel.", "Gratis, deze keer. Tusse 09.00 en 23.00 uur betaol je wel.");
-    $("ctaBody").textContent = contextText() + L(" Ruim 1.700 mensen tekenden de petitie al (stand 26 november 2026). Jij ook?", " Ruim 1.700 mense hebbe de petitie al getekend (stand 26 november 2026). Jij ook?");
+    $("moreSum").textContent = L("Meer instellingen", "Meer instellinge") + " · " + fmtTime(state.start) + " tot " + fmtTime(r.end) +
+      (sc.discAllowed ? (state.disc ? L(" · met korting", " · met korting") : L(" · zonder korting", " · zonder korting")) : "");
     var shown = state.freq > 1 ? r.year : r.net;
     $("shareBtn").textContent = shareLabel() + " (" + eur0.format(shown) + (state.freq > 1 ? L(" per jaar", " per jaor") : "") + ")";
     $("sbAmt").textContent = eur0.format(shown);
@@ -983,11 +959,6 @@ footer li + li { margin-top: 10px; }
       render();
     });
   });
-  $("resetBtn").addEventListener("click", function () {
-    rates = { A1: DEFAULT_RATES.A1, A2: DEFAULT_RATES.A2 };
-    ["A1", "A2"].forEach(function (z) { $("r" + z).value = rates[z].toFixed(2).replace(".", ","); });
-    load(state.s);
-  });
   document.querySelectorAll(".stepper button").forEach(function (b) {
     b.addEventListener("click", function () {
       var el = $("cars");
@@ -1009,19 +980,6 @@ footer li + li { margin-top: 10px; }
     }
   });
 
-  // Thema
-  $("themeBtn").addEventListener("click", function () {
-    var root = document.documentElement;
-    var cur = root.getAttribute("data-theme");
-    var dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var next = dark ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("zondag-theme", next); } catch (e) {}
-  });
-  try {
-    var saved = localStorage.getItem("zondag-theme");
-    if (saved) document.documentElement.setAttribute("data-theme", saved);
-  } catch (e) {}
 
   $("ownBtn").addEventListener("click", function () {
     $("shared").hidden = true;
